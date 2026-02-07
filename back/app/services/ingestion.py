@@ -4,6 +4,8 @@ from app.core.database import get_connection
 from typing import Optional
 from app.utils.chunking import chunk_text
 from app.utils.embedding import embed_text
+from app.utils.url_loader import fetch_text_from_url
+
 
 def create_item(item_type: str, content: str, source_url: Optional[str]):
     conn = get_connection()
@@ -22,7 +24,14 @@ def create_item(item_type: str, content: str, source_url: Optional[str]):
 
     item_id = cursor.lastrowid
 
-    chunks = chunk_text(content)
+    if item_type == "url":      
+        if not source_url:
+            raise ValueError("source_url is required for url type")
+        
+        extracted_text = fetch_text_from_url(source_url)
+        chunks = chunk_text(extracted_text)
+    else:
+        chunks = chunk_text(content)
 
     # insert chunks
     for index, chunk in enumerate(chunks):
