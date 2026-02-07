@@ -11,7 +11,7 @@ def query_knowledge(req: QueryRequest):
 
     if not retrieved:
         return QueryResponse(
-            answer="No relevant information found.",
+            answer="I don’t have enough information yet. Please add some notes or URLs first.",
             sources=[]
         )
 
