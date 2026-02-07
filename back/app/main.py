@@ -1,0 +1,20 @@
+from fastapi import FastAPI
+from contextlib import asynccontextmanager
+from app.core.database import init_db
+from app.api.ingest import router as ingest_router
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+app=FastAPI(
+    title="AI Knowledge Inbox",
+    lifespan=lifespan
+)
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+app.include_router(ingest_router)
