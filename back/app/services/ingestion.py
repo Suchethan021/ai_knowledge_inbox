@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
+import json
 from app.core.database import get_connection
 from typing import Optional
 from app.utils.chunking import chunk_text
+from app.utils.embedding import embed_text
 
 def create_item(item_type: str, content: str, source_url: Optional[str]):
     conn = get_connection()
@@ -24,7 +26,10 @@ def create_item(item_type: str, content: str, source_url: Optional[str]):
 
     # insert chunks
     for index, chunk in enumerate(chunks):
-        cursor.execute(
+        embedding_vector = embed_text(chunk)
+        embedding_json = json.dumps(embedding_vector)
+
+        cursor.execute(        
             """
             INSERT INTO chunks (item_id, chunk_text, embedding, chunk_index, created_at)
             VALUES (?, ?, ?, ?, ?)
@@ -32,7 +37,7 @@ def create_item(item_type: str, content: str, source_url: Optional[str]):
             (
                 item_id,
                 chunk,
-                "pending embedding",
+                embedding_json,
                 index,
                 created_at
             ),
