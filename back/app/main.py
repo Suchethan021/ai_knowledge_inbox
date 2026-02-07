@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.core.database import init_db
 from app.api.ingest import router as ingest_router
+from app.api.query import router as query_knowledge
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -18,3 +19,4 @@ def health_check():
     return {"status": "ok"}
 
 app.include_router(ingest_router)
+app.include_router(query_knowledge)

@@ -8,7 +8,7 @@ def retrieve_top_chunks(query: str, top_k: int=3) -> List[Dict]:
 
     query_embedding = embed_text(query)
 
-    conn = get_connection
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute(
