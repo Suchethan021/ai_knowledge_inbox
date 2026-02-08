@@ -7,11 +7,16 @@ from app.utils.embedding import embed_text
 from app.utils.url_loader import fetch_text_from_url
 
 
-def create_item(item_type: str, content: str, source_url: Optional[str]):
-    conn = get_connection()
-    cursor = conn.cursor()
+def create_item(item_type: str, content: str | None, source_url: Optional[str] | None):
+    if item_type == "note" and not content:
+        raise ValueError("Note content is required")
+    if item_type == "url" and not source_url:
+        raise ValueError("source_url is required")
     
     created_at = datetime.now(timezone.utc).isoformat()
+
+    conn = get_connection()
+    cursor = conn.cursor()
 
     # insert item
     cursor.execute(
@@ -24,14 +29,17 @@ def create_item(item_type: str, content: str, source_url: Optional[str]):
 
     item_id = cursor.lastrowid
 
+    conn.commit()
+    conn.close()
+
     if item_type == "url":      
-        if not source_url:
-            raise ValueError("source_url is required for url type")
-        
         extracted_text = fetch_text_from_url(source_url)
         chunks = chunk_text(extracted_text)
     else:
         chunks = chunk_text(content)
+
+    conn = get_connection()
+    cursor = conn.cursor()
 
     # insert chunks
     for index, chunk in enumerate(chunks):
