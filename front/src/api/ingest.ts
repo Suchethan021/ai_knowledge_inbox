@@ -8,3 +8,12 @@ export async function addNote(content: string): Promise<Item> {
   });
   return res.data;
 }
+
+export async function addUrl(sourceUrl: string): Promise<Item> {
+  const res = await api.post<Item>("/ingest/", {
+    type: "url",
+    source_url: sourceUrl,
+  });
+  return res.data;
+}
+

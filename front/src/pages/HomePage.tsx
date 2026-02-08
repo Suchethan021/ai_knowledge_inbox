@@ -3,6 +3,7 @@ import { fetchItems } from "../api/items";
 import type { Item } from "../types/item";
 import AddNoteForm from "../components/AddNoteForm";
 import ItemsList from "../components/ItemsList";
+import AddUrlForm from "../components/AddUrlForm";
 
 export default function HomePage() {
   const [items, setItems] = useState<Item[]>([]);
@@ -27,6 +28,7 @@ export default function HomePage() {
       <h1 className="text-2xl font-bold">AI Knowledge Inbox</h1>
 
       <AddNoteForm onAdded={loadItems} />
+      <AddUrlForm onAdded={loadItems} />
 
       <section>
         <h2 className="font-semibold mb-2">Saved Items</h2>

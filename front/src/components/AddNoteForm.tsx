@@ -9,7 +9,7 @@ export default function AddNoteForm({ onAdded }: Props) {
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
     if (!content.trim()) return;
 
