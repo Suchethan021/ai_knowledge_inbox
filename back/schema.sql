@@ -4,7 +4,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS items(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     type TEXT NOT NULL CHECK(type IN ('note', 'url')),
-    content TEXT NOT NULL,
+    content TEXT,
     source_url TEXT,
     created_at TEXT NOT NULL
 );
