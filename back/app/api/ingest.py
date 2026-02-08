@@ -1,7 +1,6 @@
 from fastapi import APIRouter
 from app.models.item import ItemCreate, ItemResponse
-from app.services.ingestion import create_item, get_all_items
-from typing import List
+from app.services.ingestion import create_item
 
 router = APIRouter(prefix="/ingest", tags=["Ingest"])
 
@@ -14,7 +13,3 @@ def ingest_item(item: ItemCreate):
     )
 
     return created
-
-@router.get("/", response_model=List[ItemResponse])
-def list_items():
-    return get_all_items()
