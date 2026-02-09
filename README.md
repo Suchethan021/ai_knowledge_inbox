@@ -205,24 +205,22 @@ To enable Gemini locally:
 ```env
 USE_GEMINI=true
 GEMINI_API_KEY=your_api_key_here
-
+```
 
 ## URL ingestion
 
-* URLs are fetched server-side
-* HTML is parsed and cleaned
-* Scripts and styles are removed
-* Extracted text goes through the same chunk → embed → store pipeline
-
-This is content ingestion, not large-scale web scraping.
+* URLs are fetched server-side using requests and BeautifulSoup
+* HTML content is extracted, cleaned, and processed
+* Scripts and styles are removed during text extraction
+* Extracted text follows the same chunk → embed → store pipeline
 
 ---
 
-## Tradeoffs & notes
+## Technical considerations
 
-* SQLite was chosen for simplicity and zero setup
-* Raw SQL is used instead of an ORM to keep behavior explicit
-* Similarity search is a full scan (fine for small data)
+* SQLite chosen for simplicity and zero setup requirements
+* Raw SQL used instead of ORM for explicit behavior control
+* Similarity search uses full scan (suitable for current data scale)
 
 For larger scale:
 
