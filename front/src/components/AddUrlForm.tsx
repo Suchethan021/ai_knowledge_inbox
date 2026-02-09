@@ -18,7 +18,7 @@ export default function AddUrlForm({ onAdded }: Props) {
       await addUrl(url);
       setUrl("");
       onAdded();
-    } catch (err) {
+    } catch {
       alert("Failed to add URL");
     } finally {
       setLoading(false);

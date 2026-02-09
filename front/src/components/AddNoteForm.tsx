@@ -18,7 +18,7 @@ export default function AddNoteForm({ onAdded }: Props) {
       await addNote(content);
       setContent("");
       onAdded();
-    } catch (err) {
+    } catch {
       alert("Failed to add note");
     } finally {
       setLoading(false);
