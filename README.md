@@ -55,6 +55,65 @@ Backend runs at:
 
 ---
 
+## Frontend setup
+
+### Requirements
+- Node.js 16+
+- npm or yarn
+
+### Install & run
+
+```bash
+cd front
+npm install
+npm run dev
+```
+
+Frontend runs at:
+
+* [http://localhost:5173](http://localhost:5173)
+
+### Frontend Features
+- **Modern UI/UX**: Clean, responsive design with Tailwind CSS
+- **Mode-Independent**: Consistent appearance regardless of system theme
+- **Single Page Application**: All functionality on one page with smooth navigation
+- **Real-time Updates**: Instant feedback when adding content or querying
+- **Component-Based**: Modular React components for maintainability
+
+### Frontend Tech Stack
+- **React 18** with TypeScript for type safety
+- **Vite** for fast development and building
+- **Tailwind CSS** for utility-first styling
+- **React Icons** for consistent iconography
+- **Axios** for API communication
+
+---
+
+## Complete Setup (Both Frontend & Backend)
+
+### 1. Start Backend
+```bash
+cd back
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+### 2. Start Frontend (in separate terminal)
+```bash
+cd front
+npm install
+npm run dev
+```
+
+### 3. Access the Application
+- **Frontend**: [http://localhost:5173](http://localhost:5173)
+- **Backend API**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+- **API Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+---
+
 ## API overview
 
 ### Ingest content
