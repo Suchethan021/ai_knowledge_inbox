@@ -80,7 +80,7 @@ export default function AddContentForm({ onAdded }: { onAdded: () => void }) {
             Adding...
           </span>
         ) : (
-          `Add ${type === "url" ? "URL" : "Note"}`
+          `Add ${type === "url" ? "URL" : "Notes"}`
         )}
       </button>
     </form>
